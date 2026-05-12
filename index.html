@@ -194,8 +194,12 @@
                             <option value="4.5" data-type="linear">ISA 50 (4.5 kg/m)</option>
                         </optgroup>
                         <optgroup label="Flats">
-                            <option value="4.7" data-type="linear">ISF 100 (4.7 kg/m)</option>
-                            <option value="1.5" data-type="linear">ISF 32 (1.5 kg/m)</option>
+                            <option value="1.5" data-type="linear">ISF 32 x 6 mm (1.5 kg/m)</option>
+                            <option value="2.0" data-type="linear">ISF 32 x 8 mm (2.0 kg/m)</option>
+                            <option value="2.5" data-type="linear">ISF 32 x 10 mm (2.5 kg/m)</option>
+                            <option value="4.7" data-type="linear">ISF 100 x 6 mm (4.7 kg/m)</option>
+                            <option value="6.3" data-type="linear">ISF 100 x 8 mm (6.3 kg/m)</option>
+                            <option value="7.8" data-type="linear">ISF 100 x 10 mm (7.8 kg/m)</option>
                         </optgroup>
                         <optgroup label="Plates">
                             <option value="78.5" data-type="plate">10mm Plate (78.5 kg/sq.m)</option>
@@ -255,7 +259,7 @@
                 document.getElementById('user-name').innerText = "Active User : " + user.displayName;
                 document.getElementById('mat-date').value = new Date().toISOString().split('T')[0];
                 
-                // Load saved states from localStorage
+                // Load states
                 document.getElementById('site-name').value = localStorage.getItem('site_name') || "";
                 document.getElementById('mat-area').value = localStorage.getItem('mat_area') || "";
                 document.getElementById('mat-direction').value = localStorage.getItem('mat_direction') || "";
@@ -349,10 +353,8 @@
                 await db.collection('materials').add(data);
             }
 
-            // Save the Area and Direction to localStorage to ensure they persist
             saveAreaState();
 
-            // Resetting specific fields - Area and Direction stay as they are
             document.getElementById('mat-length').value = "";
             document.getElementById('mat-width').value = "";
             document.getElementById('mat-photo').value = "";
